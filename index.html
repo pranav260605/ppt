@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HOLODECK — TechTech Innovation</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="left">
+    <div class="brand"><b>HOLO<span>DECK</span></b><i>INNOVATION TEAM · LIVE</i></div>
+    <div class="camframe" id="camframe">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="hands"></canvas>
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <span class="live"><u></u>PRESENTER</span>
+      <span class="pose" id="poseChip">NO HAND</span>
+    </div>
+    <div class="gauges">
+      <div class="gauge"><label><span>OPEN PALM</span><em>ZOOM</em></label><div class="bar"><div id="gZoom"></div></div></div>
+      <div class="gauge"><label><span>BOTH HANDS</span><em>ENGINE SPAN</em></label><div class="bar"><div id="gSpan"></div></div></div>
+    </div>
+    <div class="chapters" id="chapters"></div>
+    <pre id="hud"></pre>
+  </aside>
+  <main id="stage">
+    <canvas id="world"></canvas>
+    <div id="portals"></div>
+    <div id="team"></div>
+    <div id="finale"></div>
+    <div id="reticle"><i></i></div>
+    <div id="caption"><b></b><p></p></div>
+    <button id="replay" class="hidden" title="Replay this introduction (V)">↻ REPLAY INTRO</button>
+    <div id="hint"></div>
+    <div id="intro-title"><b>HOLODECK</b><i>initialising</i></div>
+  </main>
+</div>
+
+<div id="overlay">
+  <section class="panel" id="p-start">
+    <h1>HOLO<span>DECK</span></h1>
+    <p class="lead">A presentation you fly through with your hands.</p>
+    <p id="loadmsg" class="small">Preparing the world…</p>
+    <div class="bar load"><div id="loadbar"></div></div>
+    <div class="btns">
+      <button id="btnCam" class="primary" disabled>Start camera &amp; calibrate</button>
+      <button id="btnKey" disabled>Keyboard only</button>
+    </div>
+    <p class="small err" id="camerr"></p>
+    <p class="small warn hidden" id="assignwarn">⚠ The talking videos have not been matched to names yet. Open <a href="assign.html" target="_blank">assign.html</a> once (30 seconds), then reload this page.</p>
+  </section>
+  <section class="panel hidden" id="p-calib">
+    <h2>Gesture calibration</h2>
+    <p class="small">Stand so your upper body and both hands are visible. Try each gesture:</p>
+    <ul class="checks">
+      <li id="c-open"><u></u><b>Open palm</b><span>spread all five fingers</span></li>
+      <li id="c-two"><u></u><b>Two fingers</b><span>index + middle up, ring + pinky down</span></li>
+      <li id="c-both"><u></u><b>Both hands</b><span>show both hands, move them apart and together</span></li>
+    </ul>
+    <label class="sens">Gesture sensitivity <input id="sens" type="range" min="0.6" max="1.5" step="0.05" value="1"><em id="sensv">1.0</em></label>
+    <div class="btns"><button id="btnBegin" class="primary">Begin presentation</button></div>
+    <p class="small">Keyboard fallback always works: → next · ← back · Space pause · R reset · Esc menu · D debug · F fullscreen · M mute · ↑↓ volume · V replay intro</p>
+  </section>
+  <section class="panel hidden" id="p-menu">
+    <h2>Presentation menu</h2>
+    <label class="sens">Gesture sensitivity <input id="sens2" type="range" min="0.6" max="1.5" step="0.05" value="1"><em id="sensv2">1.0</em></label>
+    <label class="sens">Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="1"><em id="volv">100</em></label>
+    <div class="btns col">
+      <button id="mResume" class="primary">Resume</button>
+      <button id="mReset">Reset presentation</button>
+      <button id="mDebug">Toggle gesture debug (D)</button>
+      <button id="mFull">Fullscreen (F)</button>
+      <button id="mReplay">Replay current introduction (V)</button>
+      <button id="mMute">Mute / unmute (M)</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
